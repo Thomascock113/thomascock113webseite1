@@ -70,8 +70,7 @@ header {
 }
 
 .logo {
-    font-size: clamp(10px, 2vw, 20px);
-    
+    font-size: 20px;
     font-weight: 600;
     color: white;
     text-decoration: none;
@@ -236,8 +235,8 @@ nav a {
 
     text-align: center;
 
-    font-size: clamp(20px, 10vw, 95px);
-    transform: scaleY(0.8);
+    font-size: clamp(24px, 7vw, 96px);
+    transform: scaleY(0.9);
     font-weight: 900;
     letter-spacing: -0.04em;
 }
@@ -289,8 +288,8 @@ nav a {
 
     text-align: center;
 
-    font-size: clamp(20px, 10vw, 95px);
-    transform: scaleY(0.8);
+    font-size: clamp(24px, 7vw, 96px);
+    transform: scaleY(0.9);
     font-weight: 900;
     letter-spacing: -0.04em;
 }
@@ -350,8 +349,7 @@ nav a {
 
 .weiter1 p {
     color: white;
-    margin: 4% 24% 4% 24%;
-    font-size: clamp(12px, 2vw, 18px);
+    margin: 4% 24% 4% 24%
 }
 
 /* =========================
@@ -445,7 +443,7 @@ Klangkoerper
 .klangbackground img {
     position: absolute;
 
-   /* top: -10%;*/
+    top: -10%;
     left: 50%;
     transform: translateX(-50%);
 
@@ -687,4 +685,47 @@ Klangkoerper
     line-height: 0.95;
     font-weight: 1000;
     letter-spacing: -0.04em;
+}
+/* =========================
+   MOBILE: PROJEKTLISTE
+   Gilt nur bis 1024px Bildschirmbreite (Handy, Tablet).
+   Am Rechner (breiter) bleibt alles wie oben.
+   ========================= */
+
+@media (max-width: 1024px) {
+
+    .project {
+        /* Breite der Liste: Bildschirm minus 2 × 40px Rand von #Projekte */
+        --listenbreite: calc(100vw - 80px);
+
+        /* Schriftgröße von Semester und Details */
+        --info: clamp(9px, calc(var(--listenbreite) * 0.034), 16px);
+
+        /* Abstand zwischen Projektname und Semester / Details */
+        --abstand: clamp(6px, calc(var(--listenbreite) * 0.025), 30px);
+    }
+
+    /* Projektname: bekommt genau den Platz, der neben Semester und Details übrig bleibt.
+       Gilt für den schwarzen UND den weißen Hover-Namen (beides h2 in .project),
+       deshalb liegen beide immer deckungsgleich übereinander.
+       11 × --info = Platz für „2. Semester“ links + gleich viel rechts
+       7.8 = Breite des längsten Namens (KLANGKÖRPER ≈ 7,4 × Schriftgröße) + etwas Puffer */
+    .project h2 {
+        font-size: calc((var(--listenbreite) - 11 * var(--info) - 2 * var(--abstand)) / 7.8);
+    }
+
+    .semester,
+    .details,
+    .hover-details {
+        font-size: var(--info);
+    }
+
+    .semester {
+        padding-right: var(--abstand);
+    }
+
+    .details,
+    .hover-details {
+        padding-left: var(--abstand);
+    }
 }
