@@ -1,5 +1,3 @@
-css
-
 * {
     box-sizing: border-box;
 }
@@ -70,7 +68,7 @@ header {
 }
 
 .logo {
-    font-size: 20px;
+    font-size: clamp(10px, 2vw, 20px);
     font-weight: 600;
     color: white;
     text-decoration: none;
@@ -235,10 +233,17 @@ nav a {
 
     text-align: center;
 
-    font-size: clamp(24px, 7vw, 96px);
+    font-size: clamp(20px, 10vw, 95px);
     transform: scaleY(0.9);
     font-weight: 900;
-    letter-spacing: -0.04em;
+    letter-spacing: -0.03em;
+
+    /* Etwas dicker: Arial hat auf iPhone und Mac keinen dickeren Schnitt als Bold.
+       Deshalb bekommt jeder Buchstabe eine feine Kontur in seiner eigenen Farbe
+       (schwarz, beim Hover weiß). Größere Zahl = dicker, 0 = ohne Kontur.
+       Der Buchstabenabstand ist dafür von -0.04em auf -0.03em geöffnet,
+       damit die dickeren Buchstaben nicht zusammenkleben. */
+    -webkit-text-stroke: 0.025em currentColor;
 }
 
 .semester {
@@ -288,10 +293,10 @@ nav a {
 
     text-align: center;
 
-    font-size: clamp(24px, 7vw, 96px);
+    font-size: clamp(20px, 10vw, 95px);
     transform: scaleY(0.9);
     font-weight: 900;
-    letter-spacing: -0.04em;
+    letter-spacing: -0.03em;
 }
 
 .hover-details {
@@ -344,12 +349,23 @@ nav a {
 
 .weiter1 h1 {
     color: white;
-    font-size: clamp(12px, 4vw, 18px);
+    font-size: clamp(17px, 2vw, 22px);
+    margin: 0 0 1.5em 0;
 }
 
+/* Process-Text: kurze Absätze in einer schmalen, gut lesbaren Spalte
+   (wie bei Apple Music Hall). Handy ca. 17px, großer Bildschirm bis 21px. */
 .weiter1 p {
     color: white;
-    margin: 4% 24% 4% 24%
+    font-size: clamp(17px, 1.4vw, 21px);
+    line-height: 1.4;
+    max-width: 30em;
+    margin: 0 auto 1.2em auto;
+    text-wrap: balance;
+}
+
+.weiter1 p:last-child {
+    margin-bottom: 0;
 }
 
 /* =========================
@@ -443,7 +459,7 @@ Klangkoerper
 .klangbackground img {
     position: absolute;
 
-    top: -10%;
+    /*top: -10%;*/
     left: 50%;
     transform: translateX(-50%);
 
@@ -687,45 +703,88 @@ Klangkoerper
     letter-spacing: -0.04em;
 }
 /* =========================
-   MOBILE: PROJEKTLISTE
+   MOBILE: PROJEKTLISTE (wie bei Apple Music Hall)
    Gilt nur bis 1024px Bildschirmbreite (Handy, Tablet).
+   Semester klebt am linken Rand, Details am rechten Rand,
+   der Projektname steht groß und genau mittig dazwischen.
    Am Rechner (breiter) bleibt alles wie oben.
    ========================= */
 
 @media (max-width: 1024px) {
 
-    .project {
-        /* Breite der Liste: Bildschirm minus 2 × 40px Rand von #Projekte */
-        --listenbreite: calc(100vw - 80px);
+    #Projekte {
+        /* Seitenrand links und rechts: 5 % wie bei Header und Contact */
+        padding-left: 5vw;
+        padding-right: 5vw;
+
+        /* Breite der Liste = Bildschirm minus 2 × 5vw Rand */
+        --listenbreite: 90vw;
 
         /* Schriftgröße von Semester und Details */
-        --info: clamp(9px, calc(var(--listenbreite) * 0.034), 16px);
+        --info: clamp(11px, calc(var(--listenbreite) * 0.034), 16px);
 
-        /* Abstand zwischen Projektname und Semester / Details */
-        --abstand: clamp(6px, calc(var(--listenbreite) * 0.025), 30px);
+        /* Breite der Spalte links und rechts: genug Platz für das Wort „Semester“.
+           „2.“ rutscht dabei in die Zeile darüber – wie „Dec“ über „10“ bei Apple. */
+        --spalte: calc(var(--info) * 4.5);
+
+        /* Abstand zwischen den Spalten und dem Projektnamen */
+        --abstand: clamp(8px, 2.5vw, 24px);
+
+        /* Breite des längsten Projektnamens der Liste, gemessen in Schriftgrößen:
+           KLANGKÖRPER ist ca. 7,5 breit, 7.6 lässt etwas Luft.
+           Kommt ein noch längerer Name dazu: diese Zahl erhöhen. */
+        --laengster-name: 7.6;
     }
 
-    /* Projektname: bekommt genau den Platz, der neben Semester und Details übrig bleibt.
-       Gilt für den schwarzen UND den weißen Hover-Namen (beides h2 in .project),
-       deshalb liegen beide immer deckungsgleich übereinander.
-       11 × --info = Platz für „2. Semester“ links + gleich viel rechts
-       7.8 = Breite des längsten Namens (KLANGKÖRPER ≈ 7,4 × Schriftgröße) + etwas Puffer */
+    /* Listen mit MATHILDENHÖHE (ca. 8,4 breit) bekommen etwas kleinere Namen, damit alles passt */
+    #Projekte:has(a[href="mathildenhohe.html"]) {
+        --laengster-name: 8.5;
+    }
+
+    .project {
+        /* Spalte links | Projektname | Spalte rechts.
+           Links und rechts gleich breit, damit der Name genau in der Mitte steht. */
+        grid-template-columns: var(--spalte) minmax(0, 1fr) var(--spalte);
+        column-gap: var(--abstand);
+        padding: 4px 0;
+    }
+
+    /* Projektname: so groß, wie der Platz zwischen den beiden Spalten erlaubt.
+       Gilt für den schwarzen UND den weißen Hover-Namen (beides h2 in .project). */
     .project h2 {
-        font-size: calc((var(--listenbreite) - 11 * var(--info) - 2 * var(--abstand)) / 7.8);
+        font-size: min(96px, calc((var(--listenbreite) - 2 * var(--spalte) - 2 * var(--abstand)) / var(--laengster-name)));
     }
 
     .semester,
     .details,
     .hover-details {
         font-size: var(--info);
+        line-height: 1.15;
     }
 
+    /* Semester: bündig am linken Rand */
     .semester {
-        padding-right: var(--abstand);
+        text-align: left;
+        padding-right: 0;
     }
 
+    /* Details: bündig am rechten Rand */
     .details,
     .hover-details {
-        padding-left: var(--abstand);
+        text-align: right;
+        padding-left: 0;
+    }
+
+    /* weiße Hover-Texte genau über die schwarzen legen
+       (nur Spalte 2 bzw. 3, sonst reicht die Fläche bis zum rechten Rand) */
+    .hover-title {
+        grid-column: 2 / 3;
+        left: 0;
+        right: 0;
+    }
+
+    .hover-details {
+        grid-column: 3 / 4;
+        right: 0;
     }
 }
