@@ -8,7 +8,7 @@ html {
 
 body {
     margin: 0;
-    background: white;
+    background: black;
     color: black;
     font-family: Arial, sans-serif;
     overflow-x: hidden;
@@ -156,6 +156,7 @@ nav a {
     line-height: 0.95;
     font-weight: 1000;
     letter-spacing: -0.04em;
+    -webkit-text-stroke: 0.025em currentColor;
 }
 
 .hero2 h1 {
@@ -167,6 +168,7 @@ nav a {
     line-height: 1.2;
     font-weight: 400;
     letter-spacing: -0.01em;
+    -webkit-text-stroke: 0.025em currentColor;
 
 }
 .white-background {
@@ -433,6 +435,7 @@ footer {
 
     font-size: clamp(11px, 1vw, 12px);
     font-weight: 200;
+    -webkit-text-stroke: 0.025em currentColor;
     
 }
 
@@ -440,6 +443,7 @@ footer {
     width: calc(100% - 10%);
     max-width: 1500px;
     margin: 0 auto;
+    
 }
 
 /*--------------------------------------------------
@@ -473,9 +477,10 @@ Klangkoerper
     position: absolute;
     top: 93%;
 
-    left: 53%;
+    left: 50%;
     width: calc(100% - 10%);
     max-width: 1500px;
+    
 
     transform: translate(-50%, -50%);
 
@@ -486,11 +491,12 @@ Klangkoerper
 
 .klanghero h1 {
     margin: 0;
-    font-size: clamp(64px, 8vw, 64px);
-    transform: scaleY(0.9);
+    font-size: clamp(80px, 8vw, 80px);
+    transform: scaleY(0.8);
     line-height: 0.95;
-    font-weight: 1000;
+    font-weight: 11000;
     letter-spacing: -0.04em;
+    -webkit-text-stroke: 0.025em currentColor;
 }
 
 .klangwhite-background {
